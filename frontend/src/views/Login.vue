@@ -2,34 +2,39 @@
   <div class="w-full max-w-md">
     <Card>
       <template #header>
-        <h1 class="text-xl font-semibold text-center">Login</h1>
+        <h1 class="text-xl font-bold text-center text-paper-text">Login</h1>
       </template>
-      <form @submit.prevent="handleLogin">
-        <div class="mb-4">
-          <label class="block text-sm font-bold mb-2" for="username">
+      <form @submit.prevent="handleLogin" class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="username">
             Usuário
           </label>
-          <input v-model="username" class="shadow-inner appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow-outline" id="username" type="text" placeholder="E.g., EBSERHNET\\user">
+          <input v-model="username" class="form-control" id="username" type="text" placeholder="E.g., EBSERHNET\\user">
         </div>
-        <div class="mb-6">
-          <label class="block text-sm font-bold mb-2" for="password">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5" for="password">
             Senha
           </label>
           <div class="relative">
-            <input v-model="password" class="shadow-inner appearance-none border rounded w-full py-2 px-3 pr-10 leading-tight focus:outline-none focus:shadow-outline" id="password" :type="passwordFieldType" placeholder="******************">
-            <button type="button" @click="togglePasswordVisibility" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500">
+            <input v-model="password" class="form-control pr-10" id="password" :type="passwordFieldType" placeholder="******************">
+            <button
+              type="button"
+              @click="togglePasswordVisibility"
+              aria-label="Mostrar ou ocultar senha"
+              class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-500 hover:text-paper-primary focus-visible:outline-none focus-visible:text-paper-primary t-interactive"
+            >
               <component :is="passwordFieldType === 'password' ? EyeIcon : EyeSlashIcon" class="h-5 w-5" />
             </button>
           </div>
         </div>
-        <div class="mb-6">
-          <label class="flex items-center">
-            <input type="checkbox" v-model="rememberMe" class="form-checkbox h-5 w-5 text-orange-600">
-            <span class="ml-2 text-sm">Lembrar de mim</span>
+        <div class="pt-1">
+          <label class="inline-flex items-center cursor-pointer select-none">
+            <input type="checkbox" v-model="rememberMe" class="form-checkbox h-4 w-4 rounded border-slate-300 text-paper-primary focus:ring-paper-primary/40 t-interactive">
+            <span class="ml-2 text-sm text-slate-700">Lembrar de mim</span>
           </label>
         </div>
-        <div class="flex items-center justify-center space-x-4">
-          <Button type="button" variant="secondary" @click="clearForm" class="w-1/2 bg-gray-500 hover:bg-gray-600">
+        <div class="flex items-center justify-center space-x-3 pt-2">
+          <Button type="button" variant="secondary" @click="clearForm" class="w-1/2">
             <template #icon>
               <XCircleIcon class="h-5 w-5" />
             </template>
@@ -44,15 +49,17 @@
         </div>
       </form>
     </Card>
-    <div v-if="error" class="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-      <strong class="font-bold">Erro: </strong>
-      <span class="block sm:inline">{{ error }}</span>
-    </div>
+    <Transition name="t-panel">
+      <div v-if="error" class="mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-xl relative shadow-xs" role="alert">
+        <strong class="font-bold">Erro: </strong>
+        <span class="block sm:inline">{{ error }}</span>
+      </div>
+    </Transition>
 
     <!-- Rodapé de Versão -->
-    <div class="mt-6 text-center text-xs text-gray-400 space-y-1">
-      <p class="font-semibold text-gray-300">{{ HOSPITAL_NAME }}</p>
-      <p class="text-gray-400">{{ DEPARTMENT_NAME }} | Versão {{ APP_VERSION }}</p>
+    <div class="mt-6 text-center text-xs text-slate-300 space-y-1">
+      <p class="font-semibold text-slate-100">{{ HOSPITAL_NAME }}</p>
+      <p class="text-slate-300">{{ DEPARTMENT_NAME }} | Versão {{ APP_VERSION }}</p>
     </div>
   </div>
 </template>

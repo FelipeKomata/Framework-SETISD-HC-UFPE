@@ -1,9 +1,9 @@
 <template>
-  <div>
-    <h1 class="text-2xl font-bold mb-6">Galeria de Componentes Utilizáveis</h1>
+  <div class="space-y-6">
+    <h1 class="text-2xl font-bold text-paper-text">Galeria de Componentes Utilizáveis</h1>
 
     <!-- Grid System Explanation Card -->
-    <Card class="mb-6">
+    <Card>
       <template #header>
         <h2 class="text-xl font-semibold">Sistema de Grid Responsivo (12 Colunas)</h2>
       </template>

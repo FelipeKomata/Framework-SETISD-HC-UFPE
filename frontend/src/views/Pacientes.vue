@@ -1,9 +1,9 @@
 <template>
-  <div>
-    <h1 class="text-2xl font-bold mb-6">Exemplo (Consulta de Dados AGHU / CSV)</h1>
-    <Card class="mb-6">
-      <div class="mb-6 flex items-center space-x-4">
-        <div class="form-group flex-1">
+  <div class="space-y-6">
+    <h1 class="text-2xl font-bold text-paper-text">Exemplo (Consulta de Dados AGHU / CSV)</h1>
+    <Card>
+      <div class="flex items-end space-x-4">
+        <div class="form-group flex-1 mb-0">
           <label for="pacienteCodigoInput" class="form-label">Buscar Paciente por Código</label>
           <div class="flex items-center space-x-2">
             <input id="pacienteCodigoInput" v-model="pacienteCodigoInput" type="number" placeholder="Digite o código do paciente" class="form-control">
@@ -15,22 +15,24 @@
       </div>
     </Card>
 
-    <Card v-if="pacienteDetalhe" class="mt-6">
-      <template #header>
-        <h2 class="text-lg font-semibold">Detalhes do Paciente</h2>
-      </template>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-        <div><span class="font-medium">Código:</span> {{ pacienteDetalhe.codigo }}</div>
-        <div><span class="font-medium">Nome:</span> {{ pacienteDetalhe.nome }}</div>
-        <div><span class="font-medium">Data de Nascimento:</span> {{ pacienteDetalhe.dt_nascimento }}</div>
-        <div><span class="font-medium">Nome da Mãe:</span> {{ pacienteDetalhe.nome_mae }}</div>
-        <div><span class="font-medium">Sexo:</span> {{ pacienteDetalhe.sexo }}</div>
-        <div><span class="font-medium">Cor:</span> {{ pacienteDetalhe.cor }}</div>
-        <div v-if="pacienteDetalhe.nome_pai"><span class="font-medium">Nome do Pai:</span> {{ pacienteDetalhe.nome_pai }}</div>
-      </div>
-    </Card>
+    <Transition name="t-panel">
+      <Card v-if="pacienteDetalhe">
+        <template #header>
+          <h2 class="text-lg font-semibold text-paper-text">Detalhes do Paciente</h2>
+        </template>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div><span class="font-medium text-gray-500">Código:</span> <span class="text-gray-800">{{ pacienteDetalhe.codigo }}</span></div>
+          <div><span class="font-medium text-gray-500">Nome:</span> <span class="text-gray-800">{{ pacienteDetalhe.nome }}</span></div>
+          <div><span class="font-medium text-gray-500">Data de Nascimento:</span> <span class="text-gray-800">{{ pacienteDetalhe.dt_nascimento }}</span></div>
+          <div><span class="font-medium text-gray-500">Nome da Mãe:</span> <span class="text-gray-800">{{ pacienteDetalhe.nome_mae }}</span></div>
+          <div><span class="font-medium text-gray-500">Sexo:</span> <span class="text-gray-800">{{ pacienteDetalhe.sexo }}</span></div>
+          <div><span class="font-medium text-gray-500">Cor:</span> <span class="text-gray-800">{{ pacienteDetalhe.cor }}</span></div>
+          <div v-if="pacienteDetalhe.nome_pai"><span class="font-medium text-gray-500">Nome do Pai:</span> <span class="text-gray-800">{{ pacienteDetalhe.nome_pai }}</span></div>
+        </div>
+      </Card>
+    </Transition>
 
-    <Card class="mt-6">
+    <Card>
       <DataTable :headers="headers" :items="pacientes">
         <template #actions="{ item }">
           <div class="flex space-x-2">

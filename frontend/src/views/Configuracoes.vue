@@ -10,8 +10,8 @@
       </template>
 
       <div v-if="authStore.isAdmin" class="space-y-6">
-        <p class="text-gray-600 leading-relaxed">
-          Gerencie o seu perfil corporativo, o cadastro de usuários autorizados e a atribuição de perfis de acesso (RBAC) do **Framework-SETISD-HC-UFPE**.
+        <p class="text-slate-600 leading-relaxed">
+          Gerencie o seu perfil corporativo, o cadastro de usuários autorizados e a atribuição de perfis de acesso (RBAC) do <strong>FilaHC</strong>.
         </p>
 
         <!-- 1. Perfil do Usuário Logado -->
@@ -74,7 +74,7 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-100">
-                <tr v-for="user in usersList" :key="user.id" class="hover:bg-gray-50/80 transition-colors">
+                <tr v-for="user in usersList" :key="user.id" class="hover:bg-gray-50/90 t-interactive">
                   <td class="py-3 px-4 font-bold text-gray-800 flex items-center gap-2">
                     <UserIcon class="h-4 w-4 text-gray-400" />
                     {{ user.username }}
@@ -94,21 +94,21 @@
                     <button 
                       @click="openEditModal(user)" 
                       title="Alterar Perfil" 
-                      class="px-2.5 py-1 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-md transition"
+                      class="px-2.5 py-1 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-primary/40 active:scale-[0.98] t-interactive"
                     >
                       Alterar Perfil
                     </button>
                     <button 
                       @click="toggleUserStatus(user)" 
                       :class="user.ativo ? 'text-red-600 hover:bg-red-50 border-red-200' : 'text-emerald-600 hover:bg-emerald-50 border-emerald-200'"
-                      class="px-2.5 py-1 text-xs font-semibold border rounded-md transition"
+                      class="px-2.5 py-1 text-xs font-semibold border rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-primary/40 active:scale-[0.98] t-interactive"
                     >
                       {{ user.ativo ? 'Inativar' : 'Ativar' }}
                     </button>
                     <button 
                       @click="removeUser(user.id)" 
                       title="Excluir Usuário"
-                      class="px-2 py-1 text-xs font-semibold text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md transition"
+                      class="px-2 py-1 text-xs font-semibold text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400/40 active:scale-[0.98] t-interactive"
                     >
                       Excluir
                     </button>
@@ -160,7 +160,7 @@
               required 
               placeholder="Ex: joao.silva"
               @keyup.enter.prevent="searchADUser"
-              class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-paper-text focus:outline-none text-sm"
+              class="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-paper-primary/35 focus:border-paper-primary focus:outline-none text-sm"
             />
             <Button 
               variant="secondary" 
@@ -179,20 +179,24 @@
         </div>
 
         <!-- Banner de Resultado da Consulta AD -->
-        <div v-if="adSearchStatus === 'success' && adSearchData" class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs space-y-1">
-          <p class="font-bold flex items-center gap-1 text-sm text-emerald-900">
-            <CheckCircleIcon class="h-4 w-4 text-emerald-600 shrink-0" />
-            Usuário localizado e validado no Active Directory (EBSERHNET)
-          </p>
-          <p><strong>Nome Completo:</strong> {{ adSearchData.displayName }}</p>
-          <p v-if="adSearchData.email"><strong>E-mail:</strong> {{ adSearchData.email }}</p>
-          <p><strong>Lotação / Setor:</strong> {{ adSearchData.department }}</p>
-        </div>
+        <Transition name="t-panel">
+          <div v-if="adSearchStatus === 'success' && adSearchData" class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg text-xs space-y-1">
+            <p class="font-bold flex items-center gap-1 text-sm text-emerald-900">
+              <CheckCircleIcon class="h-4 w-4 text-emerald-600 shrink-0" />
+              Usuário localizado e validado no Active Directory (EBSERHNET)
+            </p>
+            <p><strong>Nome Completo:</strong> {{ adSearchData.displayName }}</p>
+            <p v-if="adSearchData.email"><strong>E-mail:</strong> {{ adSearchData.email }}</p>
+            <p><strong>Lotação / Setor:</strong> {{ adSearchData.department }}</p>
+          </div>
+        </Transition>
 
-        <div v-if="adSearchStatus === 'error'" class="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs flex items-center gap-2">
-          <ExclamationTriangleIcon class="h-4 w-4 text-red-500 shrink-0" />
-          <span>{{ adErrorMessage }}</span>
-        </div>
+        <Transition name="t-panel">
+          <div v-if="adSearchStatus === 'error'" class="p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-xs flex items-center gap-2">
+            <ExclamationTriangleIcon class="h-4 w-4 text-red-500 shrink-0" />
+            <span>{{ adErrorMessage }}</span>
+          </div>
+        </Transition>
 
         <div>
           <label class="block text-sm font-semibold text-gray-700 mb-1">Nome Completo do Colaborador</label>
@@ -201,7 +205,7 @@
             type="text" 
             required 
             placeholder="Ex: João da Silva"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-paper-text focus:outline-none text-sm"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-paper-primary/35 focus:border-paper-primary focus:outline-none text-sm"
           />
         </div>
 
@@ -210,7 +214,7 @@
           <select 
             v-model="newUser.perfil" 
             required 
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-paper-text focus:outline-none text-sm bg-white"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-paper-primary/35 focus:border-paper-primary focus:outline-none text-sm bg-white"
           >
             <option value="" disabled>Selecione um perfil...</option>
             <option v-for="role in availableRoles" :key="role.nome" :value="role.nome">
@@ -240,7 +244,7 @@
           <select 
             v-model="editingUser.perfil" 
             required 
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-paper-text focus:outline-none text-sm bg-white"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-paper-primary/35 focus:border-paper-primary focus:outline-none text-sm bg-white"
           >
             <option v-for="role in availableRoles" :key="role.nome" :value="role.nome">
               {{ role.nome }}
@@ -297,12 +301,12 @@ interface ADUserData {
 }
 
 const availableRoles = [
-  { nome: 'ADMINISTRADOR', descricao: 'Gestão total do sistema, configurações e concessão de perfis.', badgeClass: 'bg-purple-100 text-purple-800' },
-  { nome: 'MEDICO', descricao: 'Acesso a evolução clínica, prescrições e altas hospitalares.', badgeClass: 'bg-blue-100 text-blue-800' },
+  { nome: 'ADMINISTRADOR', descricao: 'Gestão total do sistema, configurações e concessão de perfis.', badgeClass: 'bg-indigo-100 text-indigo-800' },
+  { nome: 'MEDICO', descricao: 'Acesso a evolução clínica, prescrições e altas hospitalares.', badgeClass: 'bg-sky-100 text-sky-800' },
   { nome: 'ENFERMAGEM', descricao: 'Acesso ao censo diário de leitos, checagem e sinais vitais.', badgeClass: 'bg-emerald-100 text-emerald-800' },
-  { nome: 'FARMACEUTICO', descricao: 'Acesso à dispensação de medicamentos e controle de estoque.', badgeClass: 'bg-amber-100 text-amber-800' },
-  { nome: 'GESTOR_UNIDADE', descricao: 'Acesso a relatórios estratégicos, indicadores e dashboards do setor.', badgeClass: 'bg-indigo-100 text-indigo-800' },
-  { nome: 'CONSULTA', descricao: 'Acesso estritamente somente-leitura (Read-Only) para consulta.', badgeClass: 'bg-gray-100 text-gray-800' }
+  { nome: 'FARMACEUTICO', descricao: 'Acesso à dispensação de medicamentos e controle de estoque.', badgeClass: 'bg-teal-100 text-teal-800' },
+  { nome: 'GESTOR_UNIDADE', descricao: 'Acesso a relatórios estratégicos, indicadores e dashboards do setor.', badgeClass: 'bg-cyan-100 text-cyan-800' },
+  { nome: 'CONSULTA', descricao: 'Acesso estritamente somente-leitura (Read-Only) para consulta.', badgeClass: 'bg-slate-100 text-slate-700' }
 ];
 
 // Lista Inicial Simulada de Usuários RBAC Autorizados no Banco Local (data/app.db)

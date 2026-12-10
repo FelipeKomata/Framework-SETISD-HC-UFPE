@@ -1,11 +1,10 @@
 <template>
   <button
-    :class="[buttonClass, { 'cursor-not-allowed': loading }]"
+    :class="[buttonClass, sizeClass, { 'cursor-not-allowed opacity-70': loading || disabled }]"
     :disabled="loading || disabled"
-    class="flex items-center justify-center font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-300 ease-in-out"
+    class="inline-flex items-center justify-center font-semibold rounded-lg shadow-xs hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paper-primary/50 focus-visible:ring-offset-1 active:scale-[0.98] disabled:active:scale-100 disabled:shadow-none t-interactive"
   >
-
-    <span v-if="$slots.icon" class="mr-2">
+    <span v-if="$slots.icon" class="mr-2 inline-flex items-center shrink-0">
       <slot name="icon"></slot>
     </span>
     <slot></slot>
@@ -20,6 +19,10 @@ const props = defineProps({
     type: String,
     default: 'primary',
   },
+  size: {
+    type: String,
+    default: 'md',
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -30,9 +33,20 @@ const props = defineProps({
   },
 });
 
+const sizeClass = computed(() => {
+  switch (props.size) {
+    case 'sm':
+      return 'py-1.5 px-2.5 text-xs';
+    case 'lg':
+      return 'py-2.5 px-5 text-base';
+    default:
+      return 'py-2 px-4 text-sm';
+  }
+});
+
 const buttonClass = computed(() => {
   if (props.disabled || props.loading) {
-    return 'bg-paper-disabled text-gray-500';
+    return 'bg-paper-disabled text-slate-600';
   }
   switch (props.variant) {
     case 'primary':
@@ -45,10 +59,9 @@ const buttonClass = computed(() => {
       return 'bg-paper-warning hover:bg-paper-warning-hover text-white';
     case 'danger':
       return 'bg-paper-danger hover:bg-paper-danger-hover text-white';
+    case 'secondary':
     default:
       return 'bg-paper-default hover:bg-paper-default-hover text-white';
   }
 });
-
-
 </script>

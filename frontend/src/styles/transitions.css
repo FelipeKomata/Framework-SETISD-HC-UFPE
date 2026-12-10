@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Motion Tokens & Reusable Transitions (transitions.dev / transitions-polish)
+   ========================================================================== */
+
+:root {
+  /* Durations */
+  --duration-stagger: 40ms;   /* per-item stagger offset */
+  --duration-micro: 80ms;     /* tooltip/path delay, shake segment, large stagger */
+  --duration-quick: 150ms;    /* modal/dropdown close, text swap, tooltip appear */
+  --duration-fast: 250ms;     /* icon swap, dropdown/modal open, tabs sliding, page slide */
+  --duration-medium: 350ms;   /* panel close, toast close */
+  --duration-slow: 400ms;     /* panel open, skeleton content reveal, input clear */
+  --duration-very-slow: 500ms;/* emphasis moments, badge appear, text reveal, success check */
+
+  /* Easings */
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);     /* modal/dropdown/panel open + close, page slide, resize */
+  --ease-in-out: ease-in-out;                            /* icon swap, text swap, text reveal, skeleton reveal */
+  --ease-out: ease-out;                                  /* tooltip open / close */
+  --ease-linear: linear;                                 /* shimmer, skeleton pulse, spinner */
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);      /* badge pop open */
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1); /* bouncy hover-out */
+
+  /* Distances */
+  --distance-micro: 4px;      /* text swap */
+  --distance-small: 6px;      /* error shake (small segment) */
+  --distance-base: 8px;       /* badge diagonal reveal, page slide */
+  --distance-medium: 12px;    /* text reveal */
+  --distance-large: 30px;     /* check badge appear */
+
+  /* Scales */
+  --scale-large: 0.96;        /* modal open / close */
+  --scale-medium: 0.97;       /* dropdown open */
+  --scale-small: 0.98;        /* tooltip open / button press */
+  --scale-tiny: 0.99;         /* dropdown close */
+
+  /* Blur */
+  --blur-small: 2px;          /* panel reveal, icon swap, text swap, skeleton reveal */
+  --blur-medium: 3px;         /* page slide, text reveal */
+  --blur-large: 8px;          /* success check open */
+
+  /* Component Semantic Tokens */
+  --modal-open-dur: var(--duration-fast);
+  --modal-close-dur: var(--duration-quick);
+  --modal-scale: var(--scale-large);
+  --modal-ease: var(--ease-smooth-out);
+
+  --dropdown-open-dur: var(--duration-fast);
+  --dropdown-close-dur: var(--duration-quick);
+  --dropdown-pre-scale: var(--scale-medium);
+  --dropdown-closing-scale: var(--scale-tiny);
+  --dropdown-ease: var(--ease-smooth-out);
+
+  --panel-open-dur: var(--duration-slow);
+  --panel-close-dur: var(--duration-medium);
+  --panel-translate-y: var(--distance-medium);
+  --panel-blur: var(--blur-small);
+  --panel-ease: var(--ease-smooth-out);
+
+  --page-enter-dur: var(--duration-fast);
+  --page-leave-dur: var(--duration-quick);
+  --page-slide-distance: var(--distance-base);
+  --page-blur: var(--blur-small);
+  --page-ease: var(--ease-smooth-out);
+
+  --toast-open: var(--duration-medium);
+  --toast-close: var(--duration-fast);
+  --toast-distance: 16px;
+  --toast-blur: var(--blur-small);
+  --toast-scale: var(--scale-medium);
+  --toast-ease: var(--ease-smooth-out);
+
+  --pulse-dur: 1000ms;
+  --pulse-min: 0.5;
+  --reveal-dur: var(--duration-slow);
+  --reveal-blur: var(--blur-small);
+  --reveal-ease: var(--ease-in-out);
+}
+
+/* ── Backdrop Fade (Modal & Loading Overlay) ───────────────────────────── */
+.t-backdrop-enter-active {
+  transition: opacity var(--modal-open-dur) var(--modal-ease);
+}
+.t-backdrop-leave-active {
+  transition: opacity var(--modal-close-dur) var(--modal-ease);
+}
+.t-backdrop-enter-from,
+.t-backdrop-leave-to {
+  opacity: 0;
+}
+
+/* ── Modal Open / Close (Asymmetric: 250ms open / 150ms close) ─────────── */
+.t-modal-enter-active {
+  transition:
+    transform var(--modal-open-dur) var(--modal-ease),
+    opacity var(--modal-open-dur) var(--modal-ease);
+  will-change: transform, opacity;
+}
+.t-modal-leave-active {
+  transition:
+    transform var(--modal-close-dur) var(--modal-ease),
+    opacity var(--modal-close-dur) var(--modal-ease);
+  will-change: transform, opacity;
+}
+.t-modal-enter-from,
+.t-modal-leave-to {
+  opacity: 0;
+  transform: scale(var(--modal-scale));
+}
+
+/* ── Origin-Aware Dropdown (250ms open / 150ms close) ──────────────────── */
+.t-dropdown-enter-active {
+  transition:
+    transform var(--dropdown-open-dur) var(--dropdown-ease),
+    opacity var(--dropdown-open-dur) var(--dropdown-ease);
+  will-change: transform, opacity;
+}
+.t-dropdown-leave-active {
+  transition:
+    transform var(--dropdown-close-dur) var(--dropdown-ease),
+    opacity var(--dropdown-close-dur) var(--dropdown-ease);
+  will-change: transform, opacity;
+}
+.t-dropdown-enter-from {
+  opacity: 0;
+  transform: scale(var(--dropdown-pre-scale));
+}
+.t-dropdown-leave-to {
+  opacity: 0;
+  transform: scale(var(--dropdown-closing-scale));
+}
+
+.t-dropdown[data-origin="top-left"],
+.t-dropdown-origin-top-left { transform-origin: top left; }
+.t-dropdown[data-origin="top-center"],
+.t-dropdown-origin-top-center { transform-origin: top center; }
+.t-dropdown[data-origin="top-right"],
+.t-dropdown-origin-top-right { transform-origin: top right; }
+.t-dropdown[data-origin="bottom-left"],
+.t-dropdown-origin-bottom-left { transform-origin: bottom left; }
+.t-dropdown[data-origin="bottom-center"],
+.t-dropdown-origin-bottom-center { transform-origin: bottom center; }
+.t-dropdown[data-origin="bottom-right"],
+.t-dropdown-origin-bottom-right { transform-origin: bottom right; }
+
+/* ── Route / Page Transition ───────────────────────────────────────────── */
+.t-page-enter-active {
+  transition:
+    transform var(--page-enter-dur) var(--page-ease),
+    opacity var(--page-enter-dur) var(--page-ease),
+    filter var(--page-enter-dur) var(--page-ease);
+  will-change: transform, opacity, filter;
+}
+.t-page-leave-active {
+  transition:
+    transform var(--page-leave-dur) var(--page-ease),
+    opacity var(--page-leave-dur) var(--page-ease);
+  will-change: transform, opacity;
+}
+.t-page-enter-from {
+  opacity: 0;
+  transform: translateY(var(--page-slide-distance));
+  filter: blur(var(--page-blur));
+}
+.t-page-leave-to {
+  opacity: 0;
+  transform: translateY(calc(var(--page-slide-distance) * -0.5));
+}
+
+/* ── Panel Reveal (Inline Banners / Detail Panels) ─────────────────────── */
+.t-panel-enter-active {
+  transition:
+    transform var(--panel-open-dur) var(--panel-ease),
+    opacity var(--panel-open-dur) var(--panel-ease),
+    filter var(--panel-open-dur) var(--panel-ease);
+  will-change: transform, opacity, filter;
+}
+.t-panel-leave-active {
+  transition:
+    transform var(--duration-quick) var(--panel-ease),
+    opacity var(--duration-quick) var(--panel-ease);
+  will-change: transform, opacity;
+}
+.t-panel-enter-from {
+  opacity: 0;
+  transform: translateY(var(--panel-translate-y));
+  filter: blur(var(--panel-blur));
+}
+.t-panel-leave-to {
+  opacity: 0;
+  transform: translateY(calc(var(--distance-micro) * -1));
+}
+
+/* ── Skeleton Loader & Reveal ──────────────────────────────────────────── */
+.t-skel {
+  position: relative;
+}
+.t-skel-pulse {
+  animation: t-skel-pulse var(--pulse-dur) var(--ease-in-out) infinite;
+}
+@keyframes t-skel-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: var(--pulse-min); }
+}
+
+/* ── Interactive Surface & Micro-interaction Utilities ─────────────────── */
+.t-interactive {
+  transition:
+    transform var(--duration-quick) var(--ease-smooth-out),
+    background-color var(--duration-quick) var(--ease-smooth-out),
+    border-color var(--duration-quick) var(--ease-smooth-out),
+    box-shadow var(--duration-quick) var(--ease-smooth-out),
+    color var(--duration-quick) var(--ease-smooth-out);
+}
+
+.t-sidebar-motion {
+  transition:
+    width var(--duration-fast) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-smooth-out);
+}
+
+/* ── Reduced Motion Guard ──────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .t-backdrop-enter-active,
+  .t-backdrop-leave-active,
+  .t-modal-enter-active,
+  .t-modal-leave-active,
+  .t-dropdown-enter-active,
+  .t-dropdown-leave-active,
+  .t-page-enter-active,
+  .t-page-leave-active,
+  .t-panel-enter-active,
+  .t-panel-leave-active,
+  .t-interactive,
+  .t-sidebar-motion {
+    transition: none !important;
+  }
+
+  .t-skel-pulse {
+    animation: none !important;
+  }
+}

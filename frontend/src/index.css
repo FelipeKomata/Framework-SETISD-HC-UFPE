@@ -3,38 +3,38 @@
 @theme {
   --font-family-sans: 'Nunito', sans-serif;
 
-  --color-paper-bg: #f4f3ef;
-  --color-paper-text: #66615b;
-  --color-paper-sidebar: #424242;
-  --color-paper-active-link: #5a5a5a; /* Light Gray for active link */
+  --color-paper-bg: #f3f7fa;
+  --color-paper-text: #1e293b;
+  --color-paper-sidebar: #0f3d4c;
+  --color-paper-active-link: #17576c;
 
   /* Default */
-  --color-paper-default: #66615b;
-  --color-paper-default-hover: #55504a;
+  --color-paper-default: #475569;
+  --color-paper-default-hover: #334155;
 
   /* Primary */
-  --color-paper-primary: #7a9e9f;
-  --color-paper-primary-hover: #6a8d8e;
+  --color-paper-primary: #0e7490;
+  --color-paper-primary-hover: #0b5c73;
 
   /* Info */
-  --color-paper-info: #68b3c8;
-  --color-paper-info-hover: #58a2b7;
+  --color-paper-info: #0284c7;
+  --color-paper-info-hover: #0369a1;
 
   /* Success */
-  --color-paper-success: #7ac29a;
-  --color-paper-success-hover: #6ab189;
+  --color-paper-success: #10b981;
+  --color-paper-success-hover: #059669;
 
   /* Warning */
-  --color-paper-warning: #f3bb45;
-  --color-paper-warning-hover: #e2ac34;
+  --color-paper-warning: #f59e0b;
+  --color-paper-warning-hover: #d97706;
 
   /* Danger */
-  --color-paper-danger: #eb5e28;
-  --color-paper-danger-hover: #d95524;
+  --color-paper-danger: #ef4444;
+  --color-paper-danger-hover: #dc2626;
 
-  --color-paper-disabled: #E0E0E0; /* Light Gray */
+  --color-paper-disabled: #cbd5e1;
 
-  --shadow-paper: 0 2px 2px 0 rgba(204, 197, 185, 0.5);
+  --shadow-paper: 0 2px 8px -2px rgba(15, 61, 76, 0.08), 0 1px 3px 0 rgba(15, 61, 76, 0.05);
 }
 
 @layer components {
@@ -80,7 +80,8 @@
   }
 
   .form-control {
-    @apply block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-paper-primary focus:border-paper-primary sm:text-sm;
+    @apply block w-full px-3.5 py-2 bg-white text-paper-text border border-slate-300 rounded-lg shadow-xs placeholder-slate-400 hover:border-slate-400 focus:outline-none focus:ring-2 focus:ring-paper-primary/30 focus:border-paper-primary sm:text-sm;
+    transition: border-color var(--duration-quick) var(--ease-smooth-out), box-shadow var(--duration-quick) var(--ease-smooth-out);
   }
 
   .form-control-icon {
